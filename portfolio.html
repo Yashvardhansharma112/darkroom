@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | THE DARK ROOM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode:"class",
+  theme:{ extend:{
+    colors:{"on-secondary-fixed":"#1a1c1c","surface-container-highest":"#353534","primary-fixed-dim":"#c6c6c6","surface-variant":"#353534","on-surface":"#e5e2e1","on-background":"#e5e2e1","on-secondary":"#2f3131","surface-dim":"#131313","secondary-fixed":"#e2e2e2","surface-bright":"#393939","surface-container-lowest":"#0e0e0e","surface-container-high":"#2a2a2a","primary":"#ffffff","on-primary":"#2f3131","outline":"#8e9192","text-highlight":"#ffffff","surface":"#131313","inverse-on-surface":"#313030","error":"#ffb4ab","background":"#131313","on-primary-fixed":"#1a1c1c","on-error":"#690005","surface-container-low":"#1c1b1b","surface-container":"#201f1f","surface-base":"#000000","outline-variant":"#444748","tertiary":"#ffffff","secondary":"#c6c6c6","text-primary":"#eaeaea","text-inverse":"#131313","inverse-surface":"#e5e2e1","on-surface-variant":"#c4c7c8","primary-container":"#e2e2e2","inverse-primary":"#5d5f5f","secondary-container":"#454747"},
+    spacing:{"space-2":"7.03px","space-5":"20px","space-4":"14.06px","space-6":"28.11px","space-3":"10px","space-1":"3.51px","gutter":"20px"},
+    fontFamily:{"headline-md":["Hanken Grotesk"],"headline-lg":["Hanken Grotesk"],"body-base":["Hanken Grotesk"],"headline-xl":["Hanken Grotesk"],"code-base":["JetBrains Mono"],"headline-sm":["Hanken Grotesk"]},
+    fontSize:{"headline-md":["31.63px",{lineHeight:"34.79px",fontWeight:"600"}],"headline-lg":["42.17px",{lineHeight:"46.38px",fontWeight:"600"}],"body-base":["14.06px",{lineHeight:"15.46px",fontWeight:"400"}],"headline-xl":["84.33px",{lineHeight:"92.76px",fontWeight:"700"}],"code-base":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-sm":["28.11px",{lineHeight:"30.92px",fontWeight:"500"}]}
+  }}
+}
+</script>
+<style>
+  body{background:#000;color:#e5e2e1;-webkit-font-smoothing:antialiased;min-height:100dvh;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .filter-btn{transition:all .25s ease;}
+  .filter-btn.active{background:#fff;color:#000;}
+  .portfolio-item{transition:opacity .4s ease,transform .4s ease;}
+  .portfolio-item.hidden-item{opacity:0;pointer-events:none;position:absolute;}
+  .portfolio-grid{columns:1;gap:2px;}
+  @media(min-width:640px){.portfolio-grid{columns:2;}}
+  @media(min-width:1024px){.portfolio-grid{columns:3;}}
+  .portfolio-grid .portfolio-item{break-inside:avoid;margin-bottom:2px;display:block;}
+  .img-wrap{overflow:hidden;position:relative;background:#1c1b1b;}
+  .img-wrap img{width:100%;display:block;transition:transform .6s ease,filter .4s ease;filter:grayscale(100%);}
+  .img-wrap:hover img{transform:scale(1.04);filter:grayscale(0%);}
+  .img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 50%);opacity:0;transition:opacity .35s ease;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;}
+  .img-wrap:hover .img-overlay{opacity:1;}
+  .category-section{margin-bottom:64px;}
+  /* custom scrollbar */
+  ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:#000;} ::-webkit-scrollbar-thumb{background:#444;}
+</style>
+</head>
+<body class="font-body-base text-body-base">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-black border-b border-outline-variant">
+  <div class="flex justify-between items-center px-space-6 py-space-3 max-w-[1400px] mx-auto">
+    <a href="index.html" class="flex items-center gap-space-2 text-primary">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span class="font-headline-sm font-bold tracking-tighter">THE DARK ROOM</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-space-6">
+      <a class="text-primary border-b-2 border-primary pb-1 font-body-base" href="portfolio.html">PORTFOLIO</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="services.html">SERVICES</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#">ABOUT</a>
+    </nav>
+    <a href="contact.html" class="bg-primary text-on-primary px-space-4 py-space-2 font-bold text-sm hover:bg-transparent hover:text-primary border border-primary transition-colors">GET IN TOUCH</a>
+  </div>
+</header>
+
+<main class="pt-20 max-w-[1400px] mx-auto px-space-6 pb-20">
+
+  <!-- Page Hero -->
+  <section class="py-16 border-b border-outline-variant mb-12">
+    <span class="font-code-base text-outline uppercase tracking-widest block mb-4">2024 ARCHIVE — 74 WORKS</span>
+    <h1 class="gsap-hero-title font-headline-xl text-[clamp(40px,8vw,84px)] leading-none font-bold tracking-tighter text-primary uppercase mb-6">SELECTED<br/>PORTFOLIO</h1>
+    <p class="gsap-hero-desc text-on-surface-variant font-body-base max-w-xl">Photography and video editing for brands and individuals across the UK. Every frame is intentional.</p>
+  </section>
+
+  <!-- Category Filter Bar -->
+  <div class="flex flex-wrap gap-2 mb-12 sticky top-[60px] z-40 bg-black py-4 border-b border-outline-variant" id="filter-bar">
+    <button data-filter="all" class="filter-btn active font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant">ALL (74)</button>
+    <button data-filter="brand" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">BRAND SHOOTS</button>
+    <button data-filter="portraits" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">PORTRAITS</button>
+    <button data-filter="video" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">VIDEO & MOTION</button>
+    <button data-filter="urban" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">URBAN</button>
+    <button data-filter="product" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">PRODUCT</button>
+    <button data-filter="editorial" class="filter-btn font-code-base text-[11px] uppercase tracking-widest px-4 py-2 border border-outline-variant text-on-surface-variant">EDITORIAL</button>
+  </div>
+
+  <!-- Gallery — JS rendered -->
+  <div id="gallery"></div>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-outline-variant bg-surface-container-low">
+  <div class="max-w-[1400px] mx-auto px-space-6 py-space-6 flex flex-col md:flex-row justify-between gap-6">
+    <div>
+      <span class="font-headline-sm font-bold text-primary block mb-2">THE DARK ROOM</span>
+      <p class="text-on-surface-variant text-sm max-w-xs">Photography & video editing for brands across the UK.</p>
+    </div>
+    <nav class="flex flex-col gap-2">
+      <a class="text-on-surface-variant hover:text-primary underline underline-offset-4 text-sm" href="portfolio.html">PORTFOLIO</a>
+      <a class="text-on-surface-variant hover:text-primary underline underline-offset-4 text-sm" href="services.html">SERVICES</a>
+      <a class="text-on-surface-variant hover:text-primary underline underline-offset-4 text-sm" href="contact.html">CONTACT</a>
+    </nav>
+  </div>
+  <div class="border-t border-outline-variant text-center py-4 text-on-surface-variant text-xs">© 2024 THE DARK ROOM by Muskan Sharma. All rights reserved.</div>
+</footer>
+
+<!-- Animation Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const PHOTOS = {
+  brand: [
+    {f:"photo_1_2026-05-15_01-23-46.jpg", n:"01 // BRAND_STILL"},
+    {f:"photo_2_2026-05-15_01-23-46.jpg", n:"02 // BRAND_CAMPAIGN"},
+    {f:"photo_3_2026-05-15_01-23-46.jpg", n:"03 // BRAND_PRODUCT"},
+    {f:"photo_4_2026-05-15_01-23-46.jpg", n:"04 // BRAND_LIFESTYLE"},
+    {f:"photo_5_2026-05-15_01-23-47.jpg", n:"05 // BRAND_COMMERCIAL"},
+    {f:"photo_6_2026-05-15_01-23-47.jpg", n:"06 // BRAND_IDENTITY"},
+    {f:"photo_7_2026-05-15_01-23-47.jpg", n:"07 // BRAND_CAMPAIGN_II"},
+    {f:"photo_8_2026-05-15_01-23-47.jpg", n:"08 // BRAND_EDITORIAL"},
+    {f:"photo_9_2026-05-15_01-23-47.jpg", n:"09 // BRAND_STUDIO"},
+    {f:"photo_10_2026-05-15_01-23-47.jpg",n:"10 // BRAND_AMBIENT"},
+    {f:"photo_11_2026-05-15_01-23-47.jpg",n:"11 // BRAND_STILL_II"},
+    {f:"photo_12_2026-05-15_01-23-47.jpg",n:"12 // BRAND_TEXTURE"},
+  ],
+  portraits: [
+    {f:"photo_13_2026-05-15_01-23-47.jpg",n:"13 // PORTRAIT_RAW"},
+    {f:"photo_14_2026-05-15_01-23-47.jpg",n:"14 // PORTRAIT_SHADOW"},
+    {f:"photo_15_2026-05-15_01-23-47.jpg",n:"15 // PORTRAIT_LIGHT"},
+    {f:"photo_16_2026-05-15_01-23-47.jpg",n:"16 // PORTRAIT_MINIMAL"},
+    {f:"photo_17_2026-05-15_01-23-48.jpg",n:"17 // PORTRAIT_STUDIO"},
+    {f:"photo_18_2026-05-15_01-23-48.jpg",n:"18 // PORTRAIT_OUTDOOR"},
+    {f:"photo_19_2026-05-15_01-23-48.jpg",n:"19 // PORTRAIT_FASHION"},
+    {f:"photo_20_2026-05-15_01-23-48.jpg",n:"20 // PORTRAIT_MOTION"},
+    {f:"photo_21_2026-05-15_01-23-48.jpg",n:"21 // PORTRAIT_DETAIL"},
+    {f:"photo_22_2026-05-15_01-23-48.jpg",n:"22 // PORTRAIT_HIGH_KEY"},
+    {f:"photo_23_2026-05-15_01-23-48.jpg",n:"23 // PORTRAIT_DARK"},
+    {f:"photo_24_2026-05-15_01-23-48.jpg",n:"24 // PORTRAIT_PROFILE"},
+  ],
+  video: [
+    {f:"photo_25_2026-05-15_01-23-49.jpg",n:"25 // MOTION_STILL_01"},
+    {f:"photo_26_2026-05-15_01-23-49.jpg",n:"26 // MOTION_GRADE"},
+    {f:"photo_27_2026-05-15_01-23-49.jpg",n:"27 // VIDEO_SUITE"},
+    {f:"photo_28_2026-05-15_01-23-49.jpg",n:"28 // REEL_FRAME_01"},
+    {f:"photo_29_2026-05-15_01-23-49.jpg",n:"29 // REEL_FRAME_02"},
+    {f:"photo_30_2026-05-15_01-23-49.jpg",n:"30 // COLOR_GRADE"},
+    {f:"photo_31_2026-05-15_01-23-49.jpg",n:"31 // TIMELINE_01"},
+    {f:"photo_32_2026-05-15_01-23-49.jpg",n:"32 // EDIT_FLOW"},
+    {f:"photo_33_2026-05-15_01-23-49.jpg",n:"33 // MOTION_DETAIL"},
+    {f:"photo_34_2026-05-15_01-23-49.jpg",n:"34 // GRADE_SESSION"},
+    {f:"photo_35_2026-05-15_01-23-49.jpg",n:"35 // RENDER_RAW"},
+    {f:"photo_36_2026-05-15_01-23-49.jpg",n:"36 // SUITE_AMBIENT"},
+  ],
+  urban: [
+    {f:"photo_37_2026-05-15_01-23-49.jpg",n:"37 // URBAN_CORE_UK"},
+    {f:"photo_38_2026-05-15_01-23-49.jpg",n:"38 // CITY_SHADOW"},
+    {f:"photo_39_2026-05-15_01-23-49.jpg",n:"39 // ARCH_NOIR"},
+    {f:"photo_40_2026-05-15_01-23-49.jpg",n:"40 // CONCRETE_LIGHT"},
+    {f:"photo_41_2026-05-15_01-23-49.jpg",n:"41 // BRUTALIST_01"},
+    {f:"photo_42_2026-05-15_01-23-49.jpg",n:"42 // GEOMETRY_CITY"},
+    {f:"photo_43_2026-05-15_01-23-49.jpg",n:"43 // LONDON_DUSK"},
+    {f:"photo_44_2026-05-15_01-23-49.jpg",n:"44 // STREET_DARK"},
+    {f:"photo_45_2026-05-15_01-23-49.jpg",n:"45 // ARCH_DETAIL"},
+    {f:"photo_46_2026-05-15_01-23-49.jpg",n:"46 // SKYLINE_MONO"},
+    {f:"photo_47_2026-05-15_01-23-49.jpg",n:"47 // URBAN_ABSTRACT"},
+    {f:"photo_48_2026-05-15_01-23-49.jpg",n:"48 // BRIDGE_NIGHT"},
+  ],
+  product: [
+    {f:"photo_49_2026-05-15_01-23-49.jpg",n:"49 // PRODUCT_STILL"},
+    {f:"photo_50_2026-05-15_01-23-49.jpg",n:"50 // LUX_OBJ_01"},
+    {f:"photo_51_2026-05-15_01-23-49.jpg",n:"51 // PRODUCT_FLAT"},
+    {f:"photo_52_2026-05-15_01-23-49.jpg",n:"52 // OBJ_SHADOW"},
+    {f:"photo_53_2026-05-15_01-23-49.jpg",n:"53 // STUDIO_PRODUCT"},
+    {f:"photo_54_2026-05-15_01-23-49.jpg",n:"54 // PRODUCT_HERO"},
+    {f:"photo_55_2026-05-15_01-23-49.jpg",n:"55 // DETAIL_CLOSE"},
+    {f:"photo_56_2026-05-15_01-23-49.jpg",n:"56 // PRODUCT_AMBIENT"},
+    {f:"photo_57_2026-05-15_01-23-49.jpg",n:"57 // PACK_SHOT_01"},
+    {f:"photo_58_2026-05-15_01-23-49.jpg",n:"58 // OBJECT_NOIR"},
+    {f:"photo_59_2026-05-15_01-23-49.jpg",n:"59 // PRODUCT_TEXTURE"},
+    {f:"photo_60_2026-05-15_01-23-49.jpg",n:"60 // STILL_LIFE_01"},
+  ],
+  editorial: [
+    {f:"photo_61_2026-05-15_01-23-49.jpg",n:"61 // EDITORIAL_01"},
+    {f:"photo_62_2026-05-15_01-23-50.jpg",n:"62 // EDITORIAL_02"},
+    {f:"photo_63_2026-05-15_01-23-50.jpg",n:"63 // EDITORIAL_03"},
+    {f:"photo_64_2026-05-15_01-23-50.jpg",n:"64 // EDITORIAL_04"},
+    {f:"photo_65_2026-05-15_01-23-50.jpg",n:"65 // EDITORIAL_05"},
+    {f:"photo_66_2026-05-15_01-23-50.jpg",n:"66 // EDITORIAL_06"},
+    {f:"photo_67_2026-05-15_01-23-50.jpg",n:"67 // EDITORIAL_07"},
+    {f:"photo_68_2026-05-15_01-23-50.jpg",n:"68 // EDITORIAL_08"},
+    {f:"photo_69_2026-05-15_01-23-50.jpg",n:"69 // EDITORIAL_09"},
+    {f:"photo_70_2026-05-15_01-23-50.jpg",n:"70 // EDITORIAL_10"},
+    {f:"photo_71_2026-05-15_01-23-50.jpg",n:"71 // EDITORIAL_11"},
+    {f:"photo_72_2026-05-15_01-23-50.jpg",n:"72 // EDITORIAL_12"},
+    {f:"photo_73_2026-05-15_01-23-50.jpg",n:"73 // EDITORIAL_13"},
+    {f:"photo_74_2026-05-15_01-23-50.jpg",n:"74 // EDITORIAL_14"},
+  ]
+};
+
+const LABELS = {brand:"Brand Shoots",portraits:"Portraits",video:"Video & Motion",urban:"Urban & Architecture",product:"Product",editorial:"Editorial"};
+const COUNTS = {brand:12,portraits:12,video:12,urban:12,product:12,editorial:14};
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function buildItem(p, cat) {
+  return `<div class="portfolio-item" data-category="${cat}">
+    <div class="img-wrap">
+      <img src="${p.f}" alt="${p.n}" loading="lazy"/>
+      <div class="img-overlay">
+        <p class="font-code-base text-primary text-[11px] uppercase">${p.n}</p>
+        <p class="font-code-base text-on-surface-variant text-[10px] uppercase tracking-widest">${LABELS[cat]}</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildSection(cat) {
+  const items = PHOTOS[cat].map(p => buildItem(p, cat)).join('');
+  return `
+  <section class="category-section" data-section="${cat}">
+    <div class="flex items-baseline justify-between mb-6 border-b border-outline-variant pb-4">
+      <h2 class="font-headline-md text-primary uppercase tracking-tighter">${LABELS[cat]}</h2>
+      <span class="font-code-base text-outline text-[11px] uppercase">${COUNTS[cat]} WORKS</span>
+    </div>
+    <div class="portfolio-grid">${items}</div>
+  </section>`;
+}
+
+const gallery = document.getElementById('gallery');
+gallery.innerHTML = Object.keys(PHOTOS).map(buildSection).join('');
+
+// ── FILTER ─────────────────────────────────────────────────────────────────────
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('text-on-surface-variant');
+      b.style.color = '';
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-on-surface-variant');
+
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.category-section').forEach(sec => {
+      if (filter === 'all' || sec.dataset.section === filter) {
+        sec.style.display = '';
+        gsap.fromTo(sec, {opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:'power2.out'});
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── LENIS SMOOTH SCROLL ─────────────────────────────────────────────────────
+const lenis = new Lenis({duration:1.4,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+function raf(time){lenis.raf(time);requestAnimationFrame(raf);}
+requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(time=>lenis.raf(time*1000));
+gsap.ticker.lagSmoothing(0);
+
+// ── PAGE INTRO ──────────────────────────────────────────────────────────────
+const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+const overlay = document.createElement('div');
+overlay.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9998;pointer-events:none;';
+document.body.appendChild(overlay);
+tl.to(overlay,{opacity:0,duration:.9,delay:.1,onComplete:()=>overlay.remove()});
+tl.fromTo('header',{y:-70,opacity:0},{y:0,opacity:1,duration:.7},0.2);
+tl.fromTo('.gsap-hero-title',{y:40,opacity:0},{y:0,opacity:1,duration:.9,stagger:.1},0.3);
+tl.fromTo('.gsap-hero-desc',{y:20,opacity:0},{y:0,opacity:1,duration:.7},0.5);
+tl.fromTo('#filter-bar button',{y:10,opacity:0},{y:0,opacity:1,duration:.5,stagger:.04},0.6);
+
+// ── SCROLL REVEALS ──────────────────────────────────────────────────────────
+gsap.utils.toArray('.category-section').forEach((sec,i)=>{
+  gsap.fromTo(sec,{y:50,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',
+    scrollTrigger:{trigger:sec,start:'top 88%',toggleActions:'play none none none'}
+  });
+});
+
+// ── CUSTOM CURSOR ───────────────────────────────────────────────────────────
+const cur=document.createElement('div'),dot=document.createElement('div');
+cur.id='cc';dot.id='cd';
+document.body.appendChild(cur);document.body.appendChild(dot);
+const cs=document.createElement('style');
+cs.textContent='*{cursor:none!important}#cc{position:fixed;top:0;left:0;width:34px;height:34px;border:1px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}#cd{position:fixed;top:0;left:0;width:5px;height:5px;background:#fff;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%)}#cc.h{width:58px;height:58px;background:rgba(255,255,255,.07)}';
+document.head.appendChild(cs);
+let mx=0,my=0,cx=0,cy=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(dot,{x:mx,y:my,duration:.05,ease:'none'});});
+gsap.ticker.add(()=>{cx+=(mx-cx)*.12;cy+=(my-cy)*.12;gsap.set(cur,{x:cx,y:cy});});
+document.querySelectorAll('a,button,.img-wrap').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('h'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+});
+</script>
+</body></html>
